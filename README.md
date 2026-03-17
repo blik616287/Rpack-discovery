@@ -1,163 +1,104 @@
-# RavenPack & BigData API
+# Rpack — NLP Sentiment Platform Research & POC
 
-## What is RavenPack?
+Research, proof of concept, and build-vs-buy analysis for financial NLP sentiment monitoring using RavenPack's BigData.com platform.
 
-RavenPack is a leading provider of AI-driven financial analytics and alternative data. It processes and analyzes massive volumes of unstructured content — news articles, earnings transcripts, SEC filings, analyst reports, social media, and more — transforming them into structured, machine-readable data with sentiment scores, relevance ratings, and entity mappings.
+## What Is This?
 
-RavenPack powers quantitative investment strategies, risk management, and financial research for hedge funds, asset managers, banks, and data science teams worldwide.
+This repo contains everything needed to evaluate, demo, and deploy NLP sentiment analysis for financial clients:
 
-## What is the BigData API?
+- **Platform research** — RavenPack / BigData.com capabilities, pricing, and competitive landscape
+- **Working POC** — Streamlit dashboard with sentiment monitoring, alerts, and cost tracking
+- **Financial use case tests** — 7 simulated tests covering earnings prediction, cost modeling, sector contagion, source quality, alert accuracy, latency benchmarks, and a full build-vs-buy comparison
+- **Client-ready report** — Findings, recommendations, and pricing for client conversations
 
-[Bigdata.com](https://bigdata.com/for-developers) is RavenPack's AI platform that provides API-first access to comprehensive financial intelligence. It lets users search billions of financial documents, build autonomous research agents, and access structured financial data — all through RESTful APIs and SDKs.
+## Quick Start
 
----
+### Run the POC dashboard (no API key needed)
 
-## What They Excel At
+```bash
+cd poc
+pip install -r requirements.txt
+python fetcher.py --mock       # Generate sample data
+streamlit run dashboard.py     # Open http://localhost:8501
+```
 
-| Capability | Description |
+### Run with live BigData.com API
+
+```bash
+cd poc
+cp .env.example .env           # Add your API key
+python fetcher.py              # Fetch real sentiment data
+streamlit run dashboard.py
+```
+
+### Run the test suite
+
+```bash
+cd poc/tests
+python run_all.py              # All 7 financial use case tests
+```
+
+Or run individual tests:
+
+```bash
+python test_earnings_sentiment.py    # Earnings prediction accuracy
+python test_cost_projection.py       # Monthly cost modeling
+python test_sector_contagion.py      # Cross-ticker sentiment spillover
+python test_source_quality.py        # Source reliability ranking
+python test_shoulder_tap_accuracy.py # Alert precision/recall
+python test_breaking_news_latency.py # Event detection speed
+python test_custom_nlp_comparison.py # Build vs buy analysis
+```
+
+## Key Findings
+
+| Question | Answer |
 |---|---|
-| **NLP & Sentiment Analysis** | Industry-leading NLP models trained specifically on financial text, producing granular sentiment scores and event detection |
-| **Entity Resolution** | Knowledge graph spanning 7M+ entities with point-in-time entity mapping across tickers, ISINs, CUSIPs, SEDOLs, and more |
-| **Speed & Scale** | Millisecond responses over billions of records; real-time streaming of analytics |
-| **Historical Depth** | 20+ years of structured financial data — pricing, fundamentals, estimates, and sentiment |
-| **Research Automation** | Cuts research timelines from weeks to hours via autonomous research agents and brief generation |
-| **Data Breadth** | News, filings, transcripts, research reports, investor presentations, podcasts, newsletters, and alternative data |
+| What does it cost? | $9/mo (15 stocks) to $25K/mo (500 stocks, aggressive) |
+| Does sentiment predict price? | 85% directional accuracy on earnings events |
+| How fast are alerts? | ~18 min average from event to notification |
+| When to build custom? | When BigData costs exceed ~$3K/month |
+| Custom build cost? | $97K one-time + $6.8K/month ongoing |
+| Partner opportunity? | No formal program exists — open field |
 
----
+## Repo Structure
 
-## BigData API — Core APIs
-
-### 1. Search API
-Unified access to licensed GenAI data with precision filtering by entity, source, time, and sentiment. Supports document-specific filters (earnings calls, SEC filings, analyst reports, presentations).
-
-### 2. Research Agent API
-Autonomous reasoning and synthesis at scale. Combines readers, scrapers, search, and analyzers into multi-step workflows with real-time streaming.
-
-### 3. Structured Data APIs
-Combines search and financial data in single queries. Coverage includes earnings, fundamentals, valuations, and sentiment analysis.
-
-### 4. Brief Generation API
-Generates financial briefs for specified entities over a date range.
-
-```bash
-curl -X POST 'http://127.0.0.1:8000/briefs/create' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "entities": ["D8442A"],
-    "report_start_date": "2025-10-27",
-    "report_end_date": "2025-11-03"
-  }'
+```
+rpack/
+├── README.md              # This file
+├── REPORT.md              # Full report for team dissemination
+├── ANSWERS.md             # Every question from the meeting, answered
+├── context                # Original research context
+├── conversation           # Meeting transcript
+└── poc/
+    ├── README.md          # POC setup instructions
+    ├── requirements.txt   # Python dependencies
+    ├── .env.example       # Credential template
+    ├── config.py          # Watchlist, thresholds, cost limits
+    ├── cost_tracker.py    # API cost logging + daily budget cap
+    ├── fetcher.py         # BigData API client with SQLite caching
+    ├── signals.py         # Sentiment rules engine
+    ├── alerts.py          # Slack webhook notifications
+    ├── dashboard.py       # Streamlit dashboard
+    └── tests/
+        ├── run_all.py                    # Run full test suite
+        ├── test_earnings_sentiment.py    # Test 1: Earnings prediction
+        ├── test_cost_projection.py       # Test 2: Cost modeling
+        ├── test_sector_contagion.py      # Test 3: Sector contagion
+        ├── test_source_quality.py        # Test 4: Source reliability
+        ├── test_shoulder_tap_accuracy.py # Test 5: Alert accuracy
+        ├── test_breaking_news_latency.py # Test 6: Detection speed
+        └── test_custom_nlp_comparison.py # Test 7: Build vs buy
 ```
 
----
+## Strategy
 
-## How to Use
+1. **Start clients on BigData.com** — deploy in 1-2 weeks, $10-$200/month
+2. **Prove value fast** — dashboard + alerts + cost transparency
+3. **Migrate to custom NLP** when usage crosses ~$3K/month — $97K build, client owns everything
 
-### Installation
+## Documentation
 
-```bash
-pip install ravenpackapi
-```
-
-### Authentication
-
-Obtain an API key from RavenPack / [Bigdata.com](https://bigdata.com) account settings.
-
-**Option A** — Environment variable:
-```bash
-export RP_API_KEY="your_api_key_here"
-export BIGDATA_API_KEY="your_bigdata_api_key_here"
-```
-
-**Option B** — Directly in code:
-```python
-from ravenpackapi import RPApi
-
-api = RPApi(api_key="YOUR_API_KEY")
-```
-
-### Create and Query a Dataset
-
-```python
-from ravenpackapi import RPApi, Dataset
-
-api = RPApi()
-
-# Create a dataset with a relevance filter
-ds = api.create_dataset(
-    Dataset(
-        name="High Relevance News",
-        filters={"relevance": {"$gte": 90}}
-    )
-)
-
-# Download data synchronously (small requests)
-data = ds.json(
-    start_date='2025-01-01',
-    end_date='2025-01-31'
-)
-
-# Download data asynchronously (large requests)
-job = ds.request_datafile(
-    start_date='2025-01-01',
-    end_date='2025-03-01'
-)
-job.save_to_file(filename='output.csv')
-```
-
-### Entity Mapping
-
-Map your universe of tickers/names to RavenPack entity IDs:
-
-```python
-# Find entity by ticker
-entities = api.get_entity_mapping(ticker='AAPL')
-
-# Get full reference data for an entity
-reference = api.get_entity_reference(rp_entity_id='D8442A')
-```
-
-### Real-Time Streaming
-
-Subscribe to live analytics records as they are generated:
-
-```python
-ds = api.get_dataset(dataset_id='us30')
-
-for record in ds.request_realtime():
-    print(record)
-```
-
-### BigData API — Direct REST Usage
-
-```bash
-# Search API — query billions of documents
-curl -X GET 'https://api.bigdata.com/search?query=AAPL+earnings' \
-  -H 'Authorization: Bearer YOUR_BIGDATA_API_KEY'
-```
-
-Code export is available in **cURL**, **Python**, and **JavaScript**.
-
----
-
-## Data Endpoints Summary
-
-| Endpoint | Method | Use Case | Limits |
-|---|---|---|---|
-| **JSON** | Synchronous | Small, granular requests | 10,000 records / 500 entities / 1-year range |
-| **Datafile** | Asynchronous | Large bulk downloads | No practical limit |
-| **Entity Mapping** | Synchronous | Resolve tickers/names to RP_ENTITY_ID | — |
-| **Entity Reference** | Synchronous | Get full metadata for an entity | — |
-| **Real-Time** | Streaming | Live analytics feed | — |
-
----
-
-## Resources
-
-- [RavenPack Homepage](https://www.ravenpack.com/)
-- [Bigdata.com Developer Portal](https://bigdata.com/for-developers)
-- [Bigdata.com API Docs](https://docs.bigdata.com/)
-- [Python API — GitHub](https://github.com/RavenPack/python-api)
-- [Python API — PyPI](https://pypi.org/project/ravenpackapi/)
-- [R API — GitHub](https://github.com/RavenPack/r-api)
-# Rpack-discovery
+- [REPORT.md](REPORT.md) — Full research report with test results, recommendations, and next steps
+- [ANSWERS.md](ANSWERS.md) — Every question from the team meeting, answered with research
+- [poc/README.md](poc/README.md) — POC setup and architecture details

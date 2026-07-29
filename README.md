@@ -102,3 +102,7 @@ rpack/
 - [REPORT.md](REPORT.md) — Full research report with test results, recommendations, and next steps
 - [ANSWERS.md](ANSWERS.md) — Every question from the team meeting, answered with research
 - [poc/README.md](poc/README.md) — POC setup and architecture details
+
+## License
+
+[MIT](LICENSE) © 2026 Martin Forde <mforde84@gmail.com>, [Blik Labs](https://bliklabs.com).
